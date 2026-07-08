@@ -1,0 +1,24 @@
+{
+  "name": "gestor-tareas",
+  "version": "1.0.0",
+  "description": "",
+  "main": "main-junior.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Brissna/gestor-tareas.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Brissna/gestor-tareas/issues"
+  },
+  "homepage": "https://github.com/Brissna/gestor-tareas#readme",
+  "dependencies": {
+    "prompt-sync": "^4.2.0"
+  }
+}

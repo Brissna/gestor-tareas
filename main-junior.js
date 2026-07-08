@@ -1,3 +1,5 @@
+const prompt = require('prompt-sync')();
+
 const tareas = [];
 const completadas = [];
 
@@ -8,16 +10,16 @@ let tarea, completada;
  * @returns {string} Opción seleccionada del menú.
  */
 const mostrarMenu = () => {
-    return prompt(`
-        Selecciona una opción:
-        1. Agregar tarea
-        2. Mostrar tareas
-        3. Marcar como completada
-        4. Elimintar tarea
-        5. Mostrar estadísticas
-        6. Salir
-        7. Tareas pendientes
-    `);
+    console.log('\nSelecciona una opción:');
+    console.log('1. Agregar tarea');
+    console.log('2. Mostrar tareas');
+    console.log('3. Marcar como completada');
+    console.log('4. Elimintar tarea');
+    console.log('5. Mostrar estadísticas');
+    console.log('6. Salir');
+    console.log('7. Tareas pendientes');
+
+    return prompt('Opción: ');
 }
 
 /**
@@ -101,15 +103,15 @@ const eliminarTarea = (id) => {
  * @returns {string} Texto con el total, completadas y pendientes.
  */
 const mostrarEstadisticas = () => {
-    if (tareas.length === 0) return ('La lista se encuentra vacía.');
+    if (tareas.length === 0) {
+        console.log('\nLa lista se encuentra vacía.');
+    } else {
+        const tareasCompletadas = completadas.filter(tareaCompletada => tareaCompletada);
 
-    const tareasCompletadas = completadas.filter(tareaCompletada => tareaCompletada);
-
-    return (`
-        Total de tareas: ${tareas.length}
-        Completadas: ${tareasCompletadas.length}
-        Pendientes: ${tareas.length - tareasCompletadas.length}
-        `)
+        console.log('\nTotal de tareas: ' + tareas.length);
+        console.log('Completadas: ' + tareasCompletadas.length);
+        console.log('Pendientes: ' + (tareas.length - tareasCompletadas.length));
+    }
 }
 
 /**
@@ -121,48 +123,50 @@ const main = () => {
 
     while (true) {
         opcion = mostrarMenu();
+        console.log('');
 
         switch(opcion) {
             case '1':
-                tarea = prompt('Introduce una tarea que deseas agregar a la lista:')?.trim().toLowerCase();
+                tarea = prompt('Introduce una tarea que deseas agregar a la lista: ')?.trim().toLowerCase();
                 resultado = agregarTarea(tarea);
-                alert(resultado);
+                console.log(resultado);
                 break;
             case '2':
                 resultado = mostrarLista();
-                alert(resultado);
+                console.log(resultado);
                 break;
             case '3':
                 if (tareas.length === 0) {
-                    alert('El listado está vacío!');
+                    console.log('El listado está vacío!');
                     break;
                 }
-                let idTarea = prompt(`${mostrarLista()}\nMarcar como completada la tarea número: `)?.trim();
+                console.log(mostrarLista());
+                let idTarea = prompt('Marcar como completada la tarea número: ')?.trim();
                 resultado = marcarCompletada(idTarea);
-                alert(resultado);
+                console.log(resultado);
                 break;
             case '4':
                 if (tareas.length === 0) {
-                    alert('El listado está vacío!');
+                    console.log('El listado está vacío!');
                     break;
                 }
-                let idEliminar = prompt(`${mostrarLista()}\nEliminar la tarea número: `)?.trim();
+                console.log(mostrarLista());
+                let idEliminar = prompt('Eliminar la tarea número: ')?.trim();
                 resultado = eliminarTarea(idEliminar);
-                alert(resultado);
+                console.log(resultado);
                 break;
             case '5':
-                resultado = mostrarEstadisticas();
-                alert(resultado);
+                mostrarEstadisticas();
                 break;
             case '6':
-                alert('¡Hasta luego!');
+                console.log('¡Hasta luego!');
                 return false;
             case '7':
                 resultado = mostrarTareasPendientes();
-                alert(resultado);
+                console.log(resultado);
                 break;
             default:
-                alert('Opción no contemplada');
+                console.log('Opción no contemplada');
         }
     }
 }
